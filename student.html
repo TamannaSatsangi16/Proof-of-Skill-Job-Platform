@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Student Dashboard</title>
+
+  <!-- ✅ MOBILE FIX (VERY IMPORTANT) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-student">
+
+<!-- Ambient lights (won’t block touch now) -->
+<div class="light one"></div>
+<div class="light two"></div>
+
+<div class="dashboard">
+  <h2>Student Skill Submission</h2>
+
+  <input id="name" placeholder="Student Name">
+  <input id="skill" placeholder="Skill (Python, HTML, etc)">
+  <textarea id="project" placeholder="Project link / description"></textarea>
+
+  <button onclick="submitSkill()">Submit</button>
+
+  <button style="background:#ff4d4d" onclick="deleteMyAccount()">
+    🗑 Delete My Account
+  </button>
+
+  <p id="studentStatus"></p>
+
+  <button onclick="goHome()">🏠 Home</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+

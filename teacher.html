@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-teacher" onload="checkTeacherAuth(); loadTeacherPanel();">
+
+<div class="light one"></div>
+<div class="light two"></div>
+
+<div class="dashboard">
+<h2>Teacher Verification Panel</h2>
+
+<div id="studentList"></div>
+
+<button style="background:#ff4d4d" onclick="teacherLogout()">🚪 Logout</button>
+<button onclick="goHome()">🏠 Home</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

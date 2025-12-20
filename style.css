@@ -1,0 +1,212 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background themes */
+.bg-main { background: radial-gradient(circle at top,#1b2b4a,#020617); }
+.bg-student { background: radial-gradient(circle at top,#3b1d5a,#14001f); }
+.bg-teacher { background: radial-gradient(circle at top,#0f3d3e,#001818); }
+.bg-recruiter { background: radial-gradient(circle at top,#001f3f,#000814); }
+
+/* Floating lights */
+.light {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(0,255,204,.35), transparent 70%);
+  filter: blur(40px);
+  animation: float 12s infinite ease-in-out;
+  z-index: 0;
+}
+.light.one { top: 10%; left: 5%; }
+.light.two { bottom: 15%; right: 10%; animation-delay: 3s; }
+.light.three { top: 40%; right: 30%; animation-delay: 6s; }
+
+@keyframes float {
+  50% { transform: translateY(-60px) translateX(40px); }
+}
+
+/* Headings */
+.title {
+  text-align: center;
+  margin-top: 60px;
+  font-size: 3rem;
+  text-shadow: 0 0 25px rgba(0,255,204,.5);
+}
+.subtitle {
+  text-align: center;
+  opacity: .85;
+  margin-bottom: 40px;
+}
+
+/* Role cards */
+.role-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+.role-card {
+  width: 250px;
+  padding: 26px;
+  background: rgba(255,255,255,.12);
+  border-radius: 20px;
+  text-decoration: none;
+  color: #fff;
+  text-align: center;
+  transition: .4s;
+}
+.role-card:hover {
+  transform: translateY(-12px) scale(1.05);
+  box-shadow: 0 0 35px rgba(0,255,204,.7);
+}
+
+/* Dashboard */
+.dashboard {
+  max-width: 440px;
+  margin: 90px auto;
+  padding: 32px;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(18px);
+  border-radius: 22px;
+  box-shadow: 0 30px 70px rgba(0,0,0,.6);
+  position: relative;
+  z-index: 1;
+}
+
+/* Inputs & buttons */
+input, textarea, button {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  border: none;
+}
+input, textarea {
+  background: rgba(255,255,255,.15);
+  color: #fff;
+}
+button {
+  background: linear-gradient(135deg,#00ffcc,#0072ff);
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 25px rgba(0,255,204,.8);
+}
+
+/* Cards */
+.card {
+  background: rgba(255,255,255,.12);
+  padding: 14px;
+  border-radius: 14px;
+  margin-top: 12px;
+}
+
+/* Overlay & selected box */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  z-index: 9999;
+}
+.selected-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: rgba(255,255,255,.18);
+  backdrop-filter: blur(20px);
+  padding: 28px;
+  border-radius: 22px;
+  z-index: 10000;
+  text-align: center;
+  animation: glow 1.6s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 25px rgba(0,255,204,.6); }
+  to { box-shadow: 0 0 55px rgba(0,255,204,1); }
+}
+
+/* No result */
+.no-result {
+  padding: 16px;
+  text-align: center;
+  background: rgba(255,80,80,.15);
+  border-radius: 14px;
+  margin-top: 14px;
+}
+/* ================= MOBILE RESPONSIVE FIX ================= */
+@media (max-width: 768px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .dashboard {
+    width: 92%;
+    margin: 40px auto;
+    padding: 22px;
+  }
+
+  .title {
+    font-size: 2rem;
+    margin-top: 40px;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+  }
+
+  .role-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .role-card {
+    width: 90%;
+  }
+
+  input,
+  textarea,
+  button {
+    font-size: 1rem;
+    padding: 14px;
+  }
+
+  textarea {
+    min-height: 90px;
+  }
+
+  /* Disable hover effects on mobile */
+  button:hover,
+  .role-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Better touch response */
+  button {
+    touch-action: manipulation;
+  }
+}
+
+/* ================= TOUCH FIX ================= */
+/* Prevent floating lights from blocking taps */
+.light {
+  pointer-events: none;
+}
+
+
